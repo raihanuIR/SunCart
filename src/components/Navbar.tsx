@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { Sun, User, LogOut, ShoppingBag } from "lucide-react";
+import { Sun, User, LogOut } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();

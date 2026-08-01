@@ -20,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" className={outfit.className}>
-      <body className="flex flex-col min-h-screen bg-base-100 text-base-content antialiased">
+    <html lang="en" data-theme="light" className={outfit.className} suppressHydrationWarning>
+      <body className="flex flex-col min-h-screen bg-base-100 text-base-content antialiased" suppressHydrationWarning>
         <Navbar />
         <main className="flex-grow">
           {children}
