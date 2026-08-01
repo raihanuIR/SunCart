@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { LogIn, Mail, Lock, AlertCircle, CheckCircle2 } from "lucide-react";
+import { LogIn, Mail, Lock } from "lucide-react";
+import { toast } from "react-toastify";
 
 function LoginForm() {
   const router = useRouter();
@@ -13,18 +14,19 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [registeredSuccess, setRegisteredSuccess] = useState(
-    () => searchParams.get("registered") === "true"
-  );
+
+  // Show register success toast once on mount
+  useEffect(() => {
+    if (searchParams.get("registered") === "true") {
+      toast.success("Account created successfully! Please log in.");
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
-    setRegisteredSuccess(false);
 
     if (!email || !password) {
-      setError("Please enter both email and password.");
+      toast.error("Please enter both email and password.");
       return;
     }
 
@@ -39,30 +41,25 @@ function LoginForm() {
       });
 
       if (loginError) {
-        setError(loginError.message || "Invalid email or password.");
+        toast.error(loginError.message || "Invalid email or password.");
       } else {
+        toast.success("Successfully logged in!");
         router.push(callbackUrl);
         router.refresh();
       }
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "An unexpected error occurred.";
-      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
-    setError("");
     setLoading(true);
-    setRegisteredSuccess(false);
     try {
       const callbackUrl = searchParams.get("callbackUrl") || "/";
       
-      // In production with credentials, we would use:
-      // await authClient.signIn.social({ provider: "google", callbackURL: callbackUrl });
-
-      // For local testing without keys, we sign in/up a demo user:
       const loginRes = await authClient.signIn.email({
         email: "google-demo@suncart.com",
         password: "google-demo-password-1234",
@@ -81,11 +78,12 @@ function LoginForm() {
         }
       }
 
+      toast.success("Successfully logged in with Google!");
       router.push(callbackUrl);
       router.refresh();
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "Simulated Google login failed.";
-      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -100,20 +98,6 @@ function LoginForm() {
           </h1>
           <p className="text-sm text-base-content/60 mt-1">Sign in to your SunCart account</p>
         </div>
-
-        {registeredSuccess && (
-          <div className="alert alert-success text-sm py-3 px-4 rounded-lg flex items-start gap-2 mb-4 animate__animated animate__fadeInDown">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-success mt-0.5" />
-            <span>Account created successfully! Please login.</span>
-          </div>
-        )}
-
-        {error && (
-          <div className="alert alert-error text-sm py-3 px-4 rounded-lg flex items-start gap-2 mb-4 animate__animated animate__shakeX">
-            <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Email Input */}

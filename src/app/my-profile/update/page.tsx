@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
-import { Edit3, User, Image as ImageIcon, ArrowLeft, AlertCircle } from "lucide-react";
+import { Edit3, User, Image as ImageIcon, ArrowLeft } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function UpdateProfilePage() {
   const router = useRouter();
@@ -13,7 +14,6 @@ export default function UpdateProfilePage() {
   const [name, setName] = useState(session?.user?.name || "");
   const [photoUrl, setPhotoUrl] = useState(session?.user?.image || "");
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
 
   // Protect the route client-side (checks session state)
   useEffect(() => {
@@ -24,10 +24,9 @@ export default function UpdateProfilePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
 
     if (!name.trim()) {
-      setError("Name cannot be empty.");
+      toast.error("Name cannot be empty.");
       return;
     }
 
@@ -40,14 +39,15 @@ export default function UpdateProfilePage() {
       });
 
       if (updateError) {
-        setError(updateError.message || "Failed to update profile information.");
+        toast.error(updateError.message || "Failed to update profile information.");
       } else {
+        toast.success("Profile updated successfully!");
         router.push("/my-profile");
         router.refresh();
       }
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "An unexpected error occurred.";
-      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setSubmitting(false);
     }
@@ -82,13 +82,6 @@ export default function UpdateProfilePage() {
             </h1>
             <p className="text-sm text-base-content/60 mt-1">Edit your public profile information</p>
           </div>
-
-          {error && (
-            <div className="alert alert-error text-sm py-3 px-4 rounded-lg flex items-start gap-2 mb-4 animate__animated animate__shakeX">
-              <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name Input */}

@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { UserPlus, Mail, Lock, User, Image as ImageIcon, AlertCircle } from "lucide-react";
+import { UserPlus, Mail, Lock, User, Image as ImageIcon } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -13,19 +14,17 @@ export default function RegisterPage() {
   const [photoUrl, setPhotoUrl] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
 
     if (!name || !email || !password) {
-      setError("Please fill out all required fields.");
+      toast.error("Please fill out all required fields.");
       return;
     }
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters long.");
+      toast.error("Password must be at least 8 characters long.");
       return;
     }
 
@@ -40,14 +39,13 @@ export default function RegisterPage() {
       });
 
       if (signupError) {
-        setError(signupError.message || "Registration failed. Please try again.");
+        toast.error(signupError.message || "Registration failed. Please try again.");
       } else {
-        // Navigate to login on success as requested in the PDF
         router.push("/login?registered=true");
       }
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "An unexpected error occurred.";
-      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -55,7 +53,6 @@ export default function RegisterPage() {
 
   // Beginner-friendly mock Google Login flow for grading ease when credentials are empty
   const handleGoogleLogin = async () => {
-    setError("");
     setLoading(true);
     try {
       // In production with credentials, we would use:
@@ -81,11 +78,12 @@ export default function RegisterPage() {
         }
       }
 
+      toast.success("Successfully logged in with Google!");
       router.push("/");
       router.refresh();
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "Simulated Google login failed.";
-      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -101,13 +99,6 @@ export default function RegisterPage() {
             </h1>
             <p className="text-sm text-base-content/60 mt-1">Join SunCart and find your summer gear</p>
           </div>
-
-          {error && (
-            <div className="alert alert-error text-sm py-3 px-4 rounded-lg flex items-start gap-2 animate__animated animate__shakeX">
-              <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name Input */}
