@@ -10,7 +10,22 @@ if (!process.env.MONGODB_URI) {
   console.warn("⚠️ MONGODB_URI is not defined in .env. Falling back to local MongoDB connection.");
 }
 
-const client = new MongoClient(uri);
+// Cache MongoClient globally in development to prevent duplicate connections
+// and "Topology is closed" errors during Next.js hot-reloads.
+let client: MongoClient;
+
+if (process.env.NODE_ENV === "development") {
+  const globalWithMongo = global as typeof globalThis & {
+    _mongoClient?: MongoClient;
+  };
+  if (!globalWithMongo._mongoClient) {
+    globalWithMongo._mongoClient = new MongoClient(uri);
+  }
+  client = globalWithMongo._mongoClient;
+} else {
+  client = new MongoClient(uri);
+}
+
 const db = client.db();
 
 export const auth = betterAuth({
