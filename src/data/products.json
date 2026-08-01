@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "UV Protection Sunglasses",
+    "brand": "SunShade",
+    "price": 15.99,
+    "rating": 4.7,
+    "stock": 12,
+    "description": "Stylish and lightweight UV protection sunglasses, perfect for any sunny summer outings and beach days.",
+    "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop",
+    "category": "Accessories"
+  },
+  {
+    "id": 2,
+    "name": "Premium Turkish Beach Towel",
+    "brand": "AquaLuxe",
+    "price": 24.99,
+    "rating": 4.9,
+    "stock": 8,
+    "description": "Ultra-soft, quick-dry sandless Turkish cotton beach towel with elegant hand-tied fringes. Extremely compact and absorbent.",
+    "image": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&auto=format&fit=crop",
+    "category": "Beach Gear"
+  },
+  {
+    "id": 3,
+    "name": "SPF 50+ Sunscreen Lotion",
+    "brand": "SolGuard",
+    "price": 12.50,
+    "rating": 4.5,
+    "stock": 25,
+    "description": "Broad spectrum SPF 50+ water-resistant mineral sunscreen. Non-greasy, fast-absorbing formula enriched with organic aloe vera.",
+    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=600&auto=format&fit=crop",
+    "category": "Skincare"
+  },
+  {
+    "id": 4,
+    "name": "Unisex Summer Fedora Hat",
+    "brand": "BreezeWear",
+    "price": 18.00,
+    "rating": 4.6,
+    "stock": 5,
+    "description": "Breathable straw fedora hat with a classic black ribbon band. Offers excellent sun protection for your face and neck.",
+    "image": "https://images.unsplash.com/photo-1533827432537-70133748f5c8?w=600&auto=format&fit=crop",
+    "category": "Apparel"
+  },
+  {
+    "id": 5,
+    "name": "Tropical Print Swimwear",
+    "brand": "IslandVibe",
+    "price": 35.99,
+    "rating": 4.8,
+    "stock": 6,
+    "description": "Premium double-lined swimwear featuring a vibrant tropical leaf print. Designed for ultimate comfort and flexibility.",
+    "image": "https://images.unsplash.com/photo-1501908731398-2359248737ab?w=600&auto=format&fit=crop",
+    "category": "Apparel"
+  },
+  {
+    "id": 6,
+    "name": "Handwoven Straw Beach Bag",
+    "brand": "EcoCarry",
+    "price": 29.99,
+    "rating": 4.4,
+    "stock": 10,
+    "description": "Spacious handwoven natural straw tote bag with sturdy leather handles and secure inner lining. Fits all your summer essentials.",
+    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop",
+    "category": "Accessories"
+  }
+]
