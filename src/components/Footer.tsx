@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="footer footer-center w-full py-10 px-4 sm:px-8 bg-base-200 text-base-content rounded-t-3xl border-t border-base-300 mt-auto">
+    <footer className="flex flex-col items-center justify-center w-full py-10 px-4 sm:px-8 bg-base-200 text-base-content rounded-t-3xl border-t border-base-300 mt-auto gap-y-6">
       {/* Line 1: Links */}
       <div className="flex flex-row justify-center gap-x-6 text-sm sm:text-base font-semibold">
         <Link href="/" className="link link-hover hover:text-primary transition-colors">Home</Link>
