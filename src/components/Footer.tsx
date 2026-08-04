@@ -4,29 +4,30 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="footer footer-center w-full py-10 px-4 sm:px-8 bg-base-200 text-base-content rounded-t-3xl border-t border-base-300 mt-auto">
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-base font-semibold">
+      {/* Line 1: Links */}
+      <div className="flex flex-row justify-center gap-x-6 text-sm sm:text-base font-semibold">
         <Link href="/" className="link link-hover hover:text-primary transition-colors">Home</Link>
         <Link href="/products" className="link link-hover hover:text-primary transition-colors">Products</Link>
         <Link href="/my-profile" className="link link-hover hover:text-primary transition-colors">My Profile</Link>
       </div>
       
-      {/* Contact Information */}
-      <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-8 justify-center items-center text-sm text-base-content/80 mt-2">
-        <div className="flex items-center gap-2 hover:text-primary transition-colors">
+      {/* Line 2: Contact Information */}
+      <div className="flex flex-row flex-wrap justify-center items-center gap-x-4 sm:gap-x-8 gap-y-2 text-xs sm:text-sm text-base-content/80 mt-2">
+        <div className="flex items-center gap-1.5 whitespace-nowrap hover:text-primary transition-colors">
           <Mail className="h-4 w-4 text-primary" />
           <span>support@suncart.com</span>
         </div>
-        <div className="flex items-center gap-2 hover:text-primary transition-colors">
+        <div className="flex items-center gap-1.5 whitespace-nowrap hover:text-primary transition-colors">
           <Phone className="h-4 w-4 text-primary" />
           <span>+1 (800) SUN-CART</span>
         </div>
-        <div className="flex items-center gap-2 hover:text-primary transition-colors">
+        <div className="flex items-center gap-1.5 whitespace-nowrap hover:text-primary transition-colors">
           <MapPin className="h-4 w-4 text-primary" />
           <span>Sunnyvale, CA, USA</span>
         </div>
       </div>
 
-      {/* Social Links */}
+      {/* Line 3: Social Links */}
       <div className="mt-2">
         <div className="flex justify-center gap-4">
           <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-circle btn-sm text-base-content hover:text-primary hover:bg-base-300/50 transition-all">
@@ -49,9 +50,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="text-xs text-base-content/60 mt-2">
-        <p>Copyright © {new Date().getFullYear()} - All rights reserved by SunCart Ltd.</p>
-        <p className="mt-1">Designed for Ultimate Summer Essentials</p>
+      {/* Line 4: Copyright Info */}
+      <div className="text-[11px] sm:text-xs text-base-content/60 mt-2 text-center px-4 leading-relaxed">
+        <p>Copyright © {new Date().getFullYear()} - All rights reserved by SunCart Ltd. | Designed for Ultimate Summer Essentials</p>
       </div>
     </footer>
   );
