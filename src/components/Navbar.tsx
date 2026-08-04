@@ -32,7 +32,7 @@ export default function Navbar() {
         </Link>
       </div>
       
-      <div className="flex-none gap-4">
+      <div className="flex-none flex items-center gap-4">
         {/* Navigation Links */}
         <ul className="menu menu-horizontal px-1 gap-1 hidden md:flex font-medium">
           <li>

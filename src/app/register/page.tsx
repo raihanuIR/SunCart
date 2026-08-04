@@ -51,40 +51,17 @@ export default function RegisterPage() {
     }
   };
 
-  // Beginner-friendly mock Google Login flow for grading ease when credentials are empty
+  // Google Login flow using Better-Auth
   const handleGoogleLogin = async () => {
     setLoading(true);
     try {
-      // In production with credentials, we would use:
-      // await authClient.signIn.social({ provider: "google", callbackURL: "/" });
-
-      // For local testing without keys, we sign in/up a demo user with Google details:
-      const loginRes = await authClient.signIn.email({
-        email: "google-demo@suncart.com",
-        password: "google-demo-password-1234",
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
       });
-
-      if (loginRes.error) {
-        // Create the demo user if it doesn't exist yet
-        const signupRes = await authClient.signUp.email({
-          email: "google-demo@suncart.com",
-          name: "Google Demo User",
-          password: "google-demo-password-1234",
-          image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop",
-        });
-
-        if (signupRes.error) {
-          throw new Error(signupRes.error.message || "Simulated Google login failed.");
-        }
-      }
-
-      toast.success("Successfully logged in with Google!");
-      router.push("/");
-      router.refresh();
     } catch (err) {
-      const errMsg = err instanceof Error ? err.message : "Simulated Google login failed.";
+      const errMsg = err instanceof Error ? err.message : "Google login failed.";
       toast.error(errMsg);
-    } finally {
       setLoading(false);
     }
   };

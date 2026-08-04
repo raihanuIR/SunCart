@@ -59,32 +59,13 @@ function LoginForm() {
     setLoading(true);
     try {
       const callbackUrl = searchParams.get("callbackUrl") || "/";
-      
-      const loginRes = await authClient.signIn.email({
-        email: "google-demo@suncart.com",
-        password: "google-demo-password-1234",
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: callbackUrl,
       });
-
-      if (loginRes.error) {
-        const signupRes = await authClient.signUp.email({
-          email: "google-demo@suncart.com",
-          name: "Google Demo User",
-          password: "google-demo-password-1234",
-          image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop",
-        });
-
-        if (signupRes.error) {
-          throw new Error(signupRes.error.message || "Simulated Google login failed.");
-        }
-      }
-
-      toast.success("Successfully logged in with Google!");
-      router.push(callbackUrl);
-      router.refresh();
     } catch (err) {
-      const errMsg = err instanceof Error ? err.message : "Simulated Google login failed.";
+      const errMsg = err instanceof Error ? err.message : "Google login failed.";
       toast.error(errMsg);
-    } finally {
       setLoading(false);
     }
   };
